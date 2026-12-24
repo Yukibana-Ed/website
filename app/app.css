@@ -373,3 +373,59 @@ html > body[data-scroll-locked] {
 .yk-install-dialog code {
   font-size: 0.9em;
 }
+
+/* The landing's falling logos (components/snowfall.tsx): a fixed layer behind the page. Each flake falls (outer box),
+   sways (its own translate) and spins (the image), each on its own period, so no two drift alike. The body is made a
+   stacking context so its own background paints under the layer's z-index -1, not over it. */
+body:has(.yk-snowfall) {
+  isolation: isolate;
+}
+.yk-snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.yk-snowfall__flake {
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  animation:
+    yk-snow-fall var(--fall) linear var(--delay) infinite,
+    yk-snow-sway var(--sway-time) ease-in-out var(--delay) infinite alternate;
+  will-change: transform;
+}
+.yk-snowfall__flake img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: yk-snow-spin var(--spin) linear infinite;
+}
+@keyframes yk-snow-fall {
+  from {
+    transform: translateY(calc(-1 * var(--size) - 8px));
+  }
+  to {
+    transform: translateY(calc(100vh + 8px));
+  }
+}
+@keyframes yk-snow-sway {
+  from {
+    translate: calc(-0.5 * var(--sway)) 0;
+  }
+  to {
+    translate: calc(0.5 * var(--sway)) 0;
+  }
+}
+@keyframes yk-snow-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yk-snowfall {
+    display: none;
+  }
+}

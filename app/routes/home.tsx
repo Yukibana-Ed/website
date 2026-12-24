@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { BookOpenCheck, Bot, CloudUpload, GraduationCap, Layers, ShieldCheck, Sprout } from 'lucide-react';
 import { Hero } from '@/components/hero';
 import { SiteHeader } from '@/components/site-header';
+import { Snowfall } from '@/components/snowfall';
 import { siteUrl } from '@/lib/shared';
 
 const description =
@@ -54,6 +55,7 @@ const features = [
 export default function Home() {
   return (
     <>
+      <Snowfall />
       <SiteHeader float />
       <main className="flex flex-1 flex-col">
         <Hero />
